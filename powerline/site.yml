@@ -7,7 +7,7 @@
   tasks:
   - name: Install git
     apt: pkg=git state=latest
-    sudo: yes
+    become: true
 
   - name: Git clone milkbikis powerline
     git: repo=https://github.com/milkbikis/powerline-shell dest=/tmp/milkbikis
@@ -22,13 +22,13 @@
 
   - name: Copy script
     shell: "cp /tmp/milkbikis/powerline-shell.py /usr/local/bin/powerline-shell.py"
-    sudo: yes
+    become: true
 
   - name: Set exec permissions to shell script
     shell: "chmod 755 /usr/local/bin/powerline-shell.py"
-    sudo: yes
+    become: true
 
   - name: Set global config to use powerline
     lineinfile: dest=/etc/bash.bashrc line='function _update_ps1() {\n  export PS1="$(/usr/local/bin/powerline-shell.py $? 2> /dev/null)"\n}\n\nexport PROMPT_COMMAND="_update_ps1; $PROMPT_COMMAND"'
-    sudo: yes
+    become: true
 
